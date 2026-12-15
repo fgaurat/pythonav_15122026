@@ -1,0 +1,2 @@
+START LOG lefichier.log ('Fred',) {}
+END LOG lefichier.log Hello Fred
