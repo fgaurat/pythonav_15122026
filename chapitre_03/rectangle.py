@@ -9,10 +9,32 @@
 
 class Rectangle:
 
+    __slots__ = '_longueur','_largeur'
+    _cpt = 0 # static var
+
     # Constructeur
     def __init__(self,longueur=1,largeur=1) -> None:
         self._longueur = longueur
         self._largeur = largeur
+        Rectangle._cpt+=1
+
+
+    @classmethod
+    def build_from_str(cls,value):
+        # l = value.split(";") # ["3","2"]
+        
+        l = [int(i) for i in value.split(";")] # [3,2]
+
+        # return cls(*[int(i) for i in value.split(";")])
+        return cls(*l)
+
+    def __del__(self):
+        Rectangle._cpt-=1
+        print("def __del__(self)",Rectangle._cpt)
+
+    @staticmethod
+    def get_cpt():
+        return Rectangle._cpt
 
     @property
     def longueur(self):

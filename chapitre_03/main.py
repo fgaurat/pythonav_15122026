@@ -45,5 +45,17 @@ def main():
     print(d1)
     print(d2)
 
+    # r3 = Rectangle(3,2)
+    # r3.llongueur = 12
+    # print(r3.__dict__)
+    # print(r3.llongueur)
+
+    print("Nombre de Rectangle",Rectangle.get_cpt())
+    line = "3;2"
+    r4 = Rectangle.build_from_str(line)
+    print(r4)
+    
+
+
 if __name__ == '__main__':
     main()
