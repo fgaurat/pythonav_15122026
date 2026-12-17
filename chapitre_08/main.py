@@ -1,8 +1,12 @@
 import requests
 from bs4 import BeautifulSoup
 from pathlib import Path
+import time
 
 def main():
+
+    start = time.perf_counter()
+    # download_dir = Path("chapitre_08") / "download"
     download_dir = Path("download")
     download_dir.mkdir(exist_ok=True)
 
@@ -25,7 +29,9 @@ def main():
         with open(dest,'w') as f:
             f.write(response.text)
         
+    end = time.perf_counter()
 
+    print(f"{end-start:.3f} s") # 0.589 s
 
 
 
