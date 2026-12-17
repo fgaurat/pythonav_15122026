@@ -29,6 +29,8 @@ class D(B,C):
 def main():
     # [<class '__main__.D'>, <class '__main__.B'>, <class '__main__.C'>, <class '__main__.A'>, <class 'object'>]
     # [<class '__main__.D'>, <class '__main__.C'>, <class '__main__.B'>, <class '__main__.A'>, <class 'object'>]
+    
+    # MRO Method resolution order
     print(D.mro())
     d = D()
     d.show() # D.show(d)
