@@ -1,0 +1,36 @@
+import threading
+
+
+lock = threading.Lock()
+
+def thread1():
+    l = []
+    for i in range(300):
+         l.append(i)
+
+    with lock:
+        print("thread1",l)
+
+def thread2():
+    l = []
+    for i in range(300):
+         l.append(i)
+
+    with lock:
+        print("thread2",l)
+
+
+def main():
+    th1 = threading.Thread(target=thread1)
+    th2 = threading.Thread(target=thread2)
+    
+    th1.start()
+    th2.start()
+
+    th1.join()
+    th2.join()
+
+    print("La fin du code")
+
+if __name__ == '__main__':
+    main()

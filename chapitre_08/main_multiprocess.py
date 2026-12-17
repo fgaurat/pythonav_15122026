@@ -14,7 +14,7 @@ def f(x):
 def main():
     print(os.cpu_count())
     with Pool() as p:
-        print(p.map(f, range(100)))    
+        print(p.map(f, range(1000)))    
 
 
 if __name__ == '__main__':
