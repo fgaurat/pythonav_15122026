@@ -2,7 +2,9 @@ import requests
 from bs4 import BeautifulSoup
 from pathlib import Path
 import time
-
+import threading
+import warnings
+warnings.filterwarnings('ignore')
 
 def download_and_save(url,a,download_dir):
     url_file = f"{url}/{a}"
@@ -32,9 +34,14 @@ def main():
 
     all_a = [a['href'] for a in soup.find_all('a') if a['href'].endswith('.log')]
 
+    all_th = []
     for a in all_a:
-        download_and_save(download_dir, url, a)
+        th = threading.Thread(target=download_and_save,args=(url, a,download_dir))
+        th.start()
+        all_th.append(th)
 
+    [th.join() for th in all_th]
+    
     end = time.perf_counter()
 
     print(f"{end-start:.3f} s") 
