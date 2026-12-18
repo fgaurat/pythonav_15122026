@@ -1,0 +1,20 @@
+
+@baseUrl = http://localhost:8000
+
+GET {{baseUrl}}/customers
+
+###
+
+GET {{baseUrl}}/
+###
+
+GET {{baseUrl}}/items/12?q=fred
+
+###
+POST {{baseUrl}}/customers
+Content-Type: application/json
+
+{
+    "last_name":"MARTIN",
+    "first_name":"Jean"
+}
