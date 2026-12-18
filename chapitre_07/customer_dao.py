@@ -1,6 +1,8 @@
 import sqlite3
 from customer import Customer
 
+
+# Data Access Object
 class CustomerDAO:
 
     def __init__(self,db_path):

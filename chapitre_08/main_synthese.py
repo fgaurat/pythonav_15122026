@@ -2,6 +2,8 @@ import time
 import threading
 import multiprocessing
 
+
+# CPU bound
 def count():
     x = 0
     for _ in range(100_000_000):
@@ -46,7 +48,7 @@ def main():
     run_process()
     # Python 3.14.7
     # run_seq 4.01s
-    # run_thread 4.02s
+    # run_thread 4.02s GIL : Global Interpreter Lock
     # run_process 2.09s
 if __name__ == '__main__':
     main()

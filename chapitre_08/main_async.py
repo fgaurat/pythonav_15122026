@@ -1,6 +1,8 @@
 import asyncio
 import time
 
+def addsync(a,b):
+    return a+b
 
 async def add(a,b):
     await asyncio.sleep(1)
