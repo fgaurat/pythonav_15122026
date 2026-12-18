@@ -28,7 +28,7 @@ async def async_requests_download_and_save(url,log_file,download_dir):
     with open(dest,'w') as f:
         f.write(response.text)
 
-        
+
 async def httpx_download_and_save(url,a,download_dir,client):
     url_file = f"{url}/{a}"
     response = await client.get(url_file)
@@ -45,6 +45,7 @@ async def main():
 
     start = time.perf_counter()
     # download_dir = Path("chapitre_08") / "download"
+
     download_dir = Path("download")
     download_dir.mkdir(exist_ok=True)
 
